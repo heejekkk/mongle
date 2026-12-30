@@ -194,7 +194,7 @@ function render(){
  fix();
  $('who').innerHTML=Object.keys(db).filter(i=>!db[i].off).map(i=>chip(i,'who',i==who)).join('')+'<button data-a="newprof" aria-label="프로필 추가">＋</button><button data-a="rename" aria-label="프로필 수정">✏️</button>'+(db[who].role=='parent'&&ids('child').length>1?'<p class="sub" style="width:100%;margin:4px 0">누구의 기록을 볼까요?</p>'+ids('child').map(i=>chip(i,'kid',i==kid)).join(''):'');
  $('tabs').innerHTML=(db[who].role=='child'?[['list','오늘 할 일'],['stat','기록'],['book','도장첩']]:[['cal','달력'],['stat','기록'],['book','아이 도장첩']]).map(t=>`<button class="${t[0]==tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
- $('view').innerHTML=(note?'<div class="box">'+note+'</div>':'')+(!snap.tasks.length&&!P().tasks.length?'<div class="box">처음이시군요!<br>'+'<p>기록 파일 가져오기<br><input id="file" type="file" accept=".json"></p><button data-a="seed">예시 일정 넣기</button></div>':'')+(tab=='list'?listView():tab=='cal'?calView():tab=='stat'?statView():bookView());
+ $('view').innerHTML=(note?'<div class="box">'+note+'</div>':'')+(!snap.tasks.length&&!P().tasks.length?'<div class="box">처음이시군요!<br>'+'<p>기록 파일 가져오기<br><input id="file" type="file" accept=".json"></p><button data-a="seed">예시 일정 넣기</button></div>':'')+(tab=='list'?listView():tab=='cal'?calView():tab=='stat'?statView():bookView())+`<p class="sub" style="text-align:center;margin-top:24px">로그인: ${esc(firebase.auth().currentUser?.email||'')}<br><button data-a="logout">로그아웃</button></p>`;
 }
 function listView(){
  const L=list(day),D=P().done[day]||{},n=L.filter(t=>D[t.id]).length,d=date(day);
@@ -282,6 +282,7 @@ document.addEventListener('click',e=>{
  else if(a=='excuse'){setNote(v,{ok:!notes[nk(v)]?.ok,text:$('cm').value.trim()});detail(v)}
  else if(a=='comment'){setNote(v,{text:$('cm').value.trim(),by:who});$('dlg').close()}
  else if(a=='login'){firebase.auth().signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>{$('msg').textContent='이메일이나 비밀번호를 확인해 주세요.'});return}
+ else if(a=='logout'){firebase.auth().signOut();return}
  else if(a=='close')$('dlg').close();
  else if(a=='next'){praise(pending,'🎊 오늘 할 일을 다 해냈어요!');return}
  else if(a=='check'){
