@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<title>몽글몽글 하루</title>
+<meta name="claude:search" content="아이와 어른이 함께 쓰는 파스텔톤 공부·스케줄 체크 앱. 시간별 할 일을 등록해 체크하면 칭찬도장을 모으고, 주간·월간 못 지킨 개수를 확인한다. 습관 트래커, 칭찬 스티커판.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ff;--card:#fff;--ink:#4b4566;--sub:#8e88a8;--line:#e8e2f8;--pink:#ffd3e0;--mint:#cdf1e2;--sky:#d3e8ff;--butter:#ffefb5;--lav:#ded3ff;--on:#4b4566;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#25223a;--card:#312d4a;--ink:#f1edff;--sub:#b3adcf;--line:#474267;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#25223a;--card:#312d4a;--ink:#f1edff;--sub:#b3adcf;--line:#474267;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum",sans-serif}
+main{max-width:480px;margin:auto;padding:16px}
+h1,h2,b,button{font-family:Jua,sans-serif;font-weight:400}
+h1{font-size:28px;margin:4px 0 12px}h2{font-size:19px;margin:20px 0 8px}
+button,input{font-size:16px;color:var(--ink);border:2px solid var(--line);border-radius:18px;background:var(--card);padding:8px 14px}
+button{cursor:pointer}
+.on,.pri{background:var(--acc,var(--lav));color:var(--on);border-color:transparent}
+.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.box{background:var(--card);border-radius:26px;padding:14px;margin-bottom:10px}
+.task{display:flex;gap:10px;align-items:center;padding:10px 12px}
+.check{width:46px;height:46px;border-radius:50%;flex:none;font-size:22px;padding:0;border-style:dashed}
+.done .check{background:var(--mint);color:var(--on);border-style:solid}
+.done .name{text-decoration:line-through;color:var(--sub)}
+.sub{color:var(--sub);font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb8cd,#b9a5ff)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stamp{width:84px;height:84px;margin:0 auto 4px;border-radius:50%;display:grid;place-content:center;font-size:38px;border:4px dashed #fff;outline:4px solid var(--c);background:var(--c);transform:rotate(-8deg)}
+.lock{filter:grayscale(1);opacity:.35}
+dialog{border:0;border-radius:32px;background:var(--card);color:var(--ink);width:min(90vw,360px);padding:22px;text-align:center}
+dialog::backdrop{background:#2a244080}
+dialog[open]{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+dialog .big{width:170px;height:170px;font-size:84px;margin:14px auto}
+@keyframes pop{from{transform:scale(.4)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog input{width:100%;margin-bottom:8px}#view input{width:100%}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}.days button{padding:6px 0}
+.stamp{color:#4b4566}
+body{min-height:100vh;background:linear-gradient(color-mix(in srgb,var(--tint,var(--bg)) 55%,var(--bg)),var(--bg) 75%) fixed}
+main{position:relative;z-index:1}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#deco span{position:absolute;font-size:26px;opacity:.55;animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(30px) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){#deco span{animation:none}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal button{position:relative;padding:4px 0;border-radius:12px;font-size:14px;min-width:0}
+.cal i{position:absolute;top:-4px;right:-2px;font-size:11px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px}
+.ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-grid;place-content:center;font-size:24px;flex:none}
+#who{flex-wrap:wrap}.chip{display:flex;gap:6px;align-items:center;padding:4px 12px 4px 6px;max-width:100%;overflow-wrap:anywhere}
+.big-ava{width:110px;height:110px}[hidden]{display:none!important}
+select{font:inherit;padding:8px;border-radius:14px}
+.rank{font:28px Jua,sans-serif;background:var(--butter);color:#4b4566;border-radius:20px;margin-bottom:8px}
+</style></head><body><div id="deco" aria-hidden="true"></div><main>
+<h1>☁️ 몽글몽글 하루</h1>
+<div class="row" id="who"></div>
+<nav id="tabs"></nav>
+<div id="view"></div>
+</main><dialog id="dlg"></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ▼▼ Firebase 콘솔에서 복사한 값으로 이 블록을 바꿔 주세요 ▼▼
+const firebaseConfig = {
+  apiKey: "AIzaSyASZ2web--bjrGg06bd_7MS38HqvL6Wix8",
+  authDomain: "daily-98d85.firebaseapp.com",
+  projectId: "daily-98d85",
+  storageBucket: "daily-98d85.firebasestorage.app",
+  messagingSenderId: "351917419475",
+  appId: "1:351917419475:web:a11565bfb6ec6199b31d26"
+};
+// ▲▲ 여기까지 ▲▲
+</script>
+<script>
+const $=id=>document.getElementById(id),W='일월화수목금토';
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const date=k=>new Date(k+'T12:00:00');
+const add=(k,n)=>{const d=date(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// [id, 그림, 이름, 등급]
+const S=[],G={};
+function group(g,label,color,prefix,text){G[g]=[label,color];text.split(',').forEach((x,i)=>{const [e,n]=x.split(' ');S.push([prefix+(i+1),e,n.replace(/_/g,' '),g])})}
+group('c','수고 도장','--sky','c','🐣 수고했어,🐰 잘했어요,🐻 최고야,🐱 멋지다냥,🐶 참_잘했멍,🐥 착착착,🐼 든든해,🐨 차근차근,🐹 부지런해,🐸 폴짝_성장,🐧 씩씩해,🦔 꼼꼼해,🐢 꾸준해,🦦 즐겁게,🐝 열심히,🐙 만능손,🦕 쑥쑥,🐮 우직해,🐷 복덩이,🦉 똑똑해');
+group('d','하루 완성 도장','--pink','d','🌷 활짝_핀_하루,🌈 무지개_하루,🎀 리본_상,🍰 달콤한_완주,🌟 반짝_하루왕,💐 꽃다발_상,🏅 금메달,🍭 사탕_상,🧁 컵케이크_상,🎠 회전목마,🏰 꿈의_성,🫧 방울방울,🍓 딸기_상,🎈 두둥실');
+group('r','희귀 도장','--butter','r','🦄 유니콘의_축복,🐳 하늘고래,🍀 행운_클로버,🦊 달빛_여우,🦢 백조의_춤,🦋 요정_나비,🪐 토성_여행,🔮 마법_구슬,🐬 바다_친구,🦩 노을_홍학,🌙 초승달_꿈,💎 반짝_보석');
+group('l','전설 도장','--lav','l','👑 전설의_왕관,🐉 아기용,🦁 용기의_사자,🚀 우주_탐험가,🏆 챔피언,🪄 대마법사,🐲 황금용,🌌 은하수');
+group('sp','봄 도장','--pink','sp','🌸 벚꽃,🐝 꿀벌의_봄,🌱 새싹,🐤 봄_병아리,🦋 봄나들이');
+group('su','여름 도장','--sky','su','🍉 수박,🏖️ 바닷가,🍦 아이스크림,🌻 해바라기,🐠 물놀이');
+group('au','가을 도장','--butter','au','🍁 단풍,🌰 밤톨,🐿️ 다람쥐,🍎 사과,🌾 황금들판');
+group('wi','겨울 도장','--sky','wi','⛄ 눈사람,❄️ 눈꽃,🧤 벙어리장갑,🐧 펭귄,☕ 코코아');
+group('ha','할로윈 도장','--butter','ha','🎃 호박등,👻 꼬마유령,🦇 아기박쥐,🍬 사탕바구니');
+group('xm','크리스마스 도장','--mint','xm','🎄 트리,🎅 산타,🦌 루돌프,🎁 선물');
+group('bd','생일 도장','--pink','bd','🎂 생일_케이크,🥳 축하해,🎉 폭죽,💝 특별한_선물');
+const monday=k=>add(k,-((date(k).getDay()+6)%7));
+const week=(k,md)=>monday(k)==monday(k.slice(0,4)+'-'+md);
+const inSeason=(k,a,b)=>k.slice(5)>=a&&k.slice(5)<=b;
+const season=k=>inSeason(k,'03-01','03-15')?'sp':inSeason(k,'06-01','06-15')?'su':inSeason(k,'09-01','11-15')?'au':inSeason(k,'12-01','12-15')?'wi':null;
+const party=k=>week(k,'06-17')?'bd':week(k,'10-31')?'ha':week(k,'12-25')?'xm':null;
+// 제목, 배경색, 버튼색, 장식
+const T={sp:['🌸 몽글몽글 봄','#ffc4da','#ffd3e0','🌸🌷🦋'],su:['🌊 몽글몽글 여름','#a8dcff','#bfe4ff','🐚🍉🫧'],au:['🍁 몽글몽글 가을','#ffcf99','#ffdcae','🍁🍂🌰'],wi:['⛄ 몽글몽글 겨울','#c5dcff','#d3e8ff','❄️⛄✨'],ha:['🎃 해피 할로윈','#c8a8ff','#ffd39a','🎃👻🦇'],xm:['🎄 메리 크리스마스','#a9e2c4','#ffc6c6','🎄🎁❄️'],bd:['🎂 생일 축하해!','#ffd1ec','#ffe58a','🎈🎉🎂']};
+function theme(){
+ const k=today(),id=party(k)||season(k),t=T[id];
+ if(document.body.dataset.t==(id||''))return;
+ document.body.dataset.t=id||'';
+ document.querySelector('h1').textContent=t?t[0]:'☁️ 몽글몽글 하루';
+ for(const [n,v] of [['--tint',t&&t[1]],['--acc',t&&t[2]]])t?document.body.style.setProperty(n,v):document.body.style.removeProperty(n);
+ const e=t?[...new Intl.Segmenter().segment(t[3])].map(x=>x.segment):[];
+ $('deco').innerHTML=t?Array.from({length:12},(_,i)=>`<span style="left:${i*8.5}%;top:${(i*37)%90}%;animation-delay:-${i*.7}s">${e[i%e.length]}</span>`).join(''):'';
+}
+const person=(n,role='child')=>({name:n,role,photo:'',tasks:[],done:{},got:{},award:{}});
+const blank=()=>({kid:person('우리 아이'),me:person('나','parent')});
+let db=blank(),store=null,ready=false,note='기록을 불러오는 중이에요…';
+const WHO=['kid','me'];
+function put(path,data){store.doc(path).set(JSON.parse(JSON.stringify(data))).catch(()=>{note='저장하지 못했어요. 인터넷 연결과 Firestore 규칙을 확인한 뒤 다시 열어 주세요.';render()})}
+const putTask=(w,t)=>put('tasks/'+w+'_'+t.id,{...t,who:w});
+const putDay=(w,k)=>put('days/'+w+'_'+k,{who:w,day:k,done:db[w].done[k]||{},award:Object.fromEntries(Object.entries(db[w].award).filter(e=>e[0].startsWith(k)))});
+const snap={};
+function build(){
+ const n=blank();
+ (snap.names||[]).forEach(d=>{n[d.id]=Object.assign(n[d.id]||person(''),d.data())});
+ (snap.tasks||[]).forEach(d=>{const t={...d.data()};if(n[t.who])n[t.who].tasks.push(t)});
+ (snap.days||[]).forEach(d=>{const x=d.data(),p=n[x.who];if(!p)return;p.done[x.day]={...x.done};Object.assign(p.award,x.award)});
+ Object.keys(n).forEach(w=>Object.values(n[w].award).forEach(id=>n[w].got[id]=(n[w].got[id]||0)+1));
+ db=n;notes={};(snap.notes||[]).forEach(d=>notes[d.id]={...d.data()});
+ fix();
+}
+const LOGIN='<b>가족 로그인</b><p><input id="em" type="email" placeholder="이메일" autocomplete="username"></p><p><input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password"></p><button class="pri" data-a="login">들어가기</button><p id="msg" class="sub"></p>';
+let unsub=[];
+function connect(){
+ if(!window.firebase){note='인터넷 연결을 확인한 뒤 다시 열어 주세요.';render();return}
+ if(!firebaseConfig.projectId){note='Firebase 설정값을 아직 넣지 않았어요. 설치 안내를 확인해 주세요.';render();return}
+ firebase.initializeApp(firebaseConfig);
+ firebase.auth().onAuthStateChanged(u=>{
+  unsub.forEach(f=>f());unsub=[];ready=false;Object.keys(snap).forEach(k=>delete snap[k]);
+  if(!u){note=LOGIN;render();return}
+  note='기록을 불러오는 중이에요…';render();
+  const root=firebase.firestore().collection('families').doc(u.uid);
+  store={doc:p=>{const [c,i]=p.split('/');return root.collection(c).doc(i)}};
+  ['names','tasks','days','notes'].forEach(c=>unsub.push(root.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
+   if(!ready&&q.metadata.fromCache)return;
+   snap[c]=q.docs;
+   if(snap.names&&snap.tasks&&snap.days&&snap.notes){ready=true;note='';build();render()}
+  },()=>{ready=false;note='기록을 불러오지 못했어요. Firestore 규칙을 확인해 주세요.';render()})));
+ });
+}
+document.addEventListener('change',async e=>{
+ if(e.target.id!='file')return;
+ try{
+  const v=JSON.parse(await e.target.files[0].text());
+  for(const c of ['names','tasks','days','notes'])for(const [id,d] of Object.entries(v[c]||{}))put(c+'/'+id,d);
+ }catch(x){note='기록 파일을 읽지 못했어요. mongle-backup.json 파일을 골라 주세요.';render()}
+});
+function start(useOld){
+ const v=useOld&&old();
+ if(v)WHO.forEach(w=>{db[w]=v[w];put('names/'+w,{name:v[w].name});v[w].tasks.forEach(t=>putTask(w,t));new Set([...Object.keys(v[w].done),...Object.keys(v[w].award).map(k=>k.slice(0,10))]).forEach(k=>putDay(w,k))});
+ else[['08:00','아침 먹기'],['16:00','숙제하기'],['19:00','책 읽기 20분'],['21:00','양치하고 잘 준비']].forEach((t,i)=>{const x={id:'s'+i,time:t[0],title:t[1],days:[0,1,2,3,4,5,6],from:today()};P().tasks.push(x);putTask(kid,x)});
+}
+let who='kid',tab='list',day=today(),period='week';
+const P=()=>db[kid];
+let kid='kid',ph='';
+const ids=role=>Object.keys(db).filter(i=>db[i].role==role&&!db[i].off);
+function fix(){if(!db[who]||db[who].off){who=ids('child')[0];tab='list'}if(db[who].role=='child')kid=who;else if(!db[kid]||db[kid].off)kid=ids('child')[0]}
+const nk=k=>kid=='kid'?k:kid+'_'+k;
+const face=i=>/^data:image\//.test(db[i].photo)?`<img class="ava" src="${esc(db[i].photo)}" alt="">`:`<span class="ava">${db[i].role=='child'?'🧒':'🧑'}</span>`;
+const chip=(i,a,on)=>`<button class="chip ${on?'on':''}" data-a="${a}" data-v="${i}">${face(i)}<span>${esc(db[i].name)}</span></button>`;
+function form(id){
+ const p=db[id];ph=p?p.photo:'';
+ show(`<h2>${p?'프로필 수정':'프로필 만들기'}</h2><p><label>📷 사진 고르기<input id="ph" type="file" accept="image/*"></label></p><img id="pv" class="ava big-ava" alt="" ${ph?`src="${esc(ph)}"`:'hidden'}>
+ <input id="nm" maxlength="30" placeholder="이름" value="${p?esc(p.name):''}" aria-label="이름">${p?'':'<p><select id="role" aria-label="구분"><option value="child">아이</option><option value="parent">부모님</option></select></p>'}
+ <p id="pm" class="sub"></p><button class="pri" data-a="saveprof" data-v="${p?id:''}">저장</button> <button data-a="close">취소</button>${p&&ids(p.role).length>1?` <button data-a="hide" data-v="${id}">삭제</button>`:''}`);
+}
+const saveName=i=>put('names/'+i,{name:db[i].name,role:db[i].role,photo:db[i].photo||'',off:!!db[i].off});
+document.addEventListener('change',e=>{
+ if(e.target.id!='ph'||!e.target.files[0])return;
+ const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
+ img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=200;
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,200,200);
+  ph=c.toDataURL('image/jpeg',.8);$('pv').src=ph;$('pv').hidden=false;URL.revokeObjectURL(url)};
+ img.onerror=()=>{$('pm').textContent='이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'};
+ img.src=url;
+});
+let notes={},month=today().slice(0,7);
+const list=k=>P().tasks.filter(t=>t.from<=k&&(!t.to||k<t.to)&&t.days.includes(date(k).getDay())).sort((a,b)=>a.time.localeCompare(b.time));
+const stamp=(s,cls='')=>`<div class="stamp ${cls}" style="--c:var(${G[s[3]][1]})">${s[1]}</div>`;
+function render(){
+ theme();
+ if(!ready){$('who').innerHTML=$('tabs').innerHTML='';if(!(note==LOGIN&&$('em')))$('view').innerHTML='<div class="box">'+note+'</div>';return}
+ fix();
+ $('who').innerHTML=Object.keys(db).filter(i=>!db[i].off).map(i=>chip(i,'who',i==who)).join('')+'<button data-a="newprof" aria-label="프로필 추가">＋</button><button data-a="rename" aria-label="프로필 수정">✏️</button>'+(db[who].role=='parent'&&ids('child').length>1?'<p class="sub" style="width:100%;margin:4px 0">누구의 기록을 볼까요?</p>'+ids('child').map(i=>chip(i,'kid',i==kid)).join(''):'');
+ $('tabs').innerHTML=(db[who].role=='child'?[['list','오늘 할 일'],['stat','기록'],['book','도장첩']]:[['cal','달력'],['stat','기록'],['book','아이 도장첩']]).map(t=>`<button class="${t[0]==tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+ $('view').innerHTML=(note?'<div class="box">'+note+'</div>':'')+(!snap.tasks.length&&!P().tasks.length?'<div class="box">처음이시군요!<br>'+'<p>기록 파일 가져오기<br><input id="file" type="file" accept=".json"></p><button data-a="seed">예시 일정 넣기</button></div>':'')+(tab=='list'?listView():tab=='cal'?calView():tab=='stat'?statView():bookView());
+}
+function listView(){
+ const L=list(day),D=P().done[day]||{},n=L.filter(t=>D[t.id]).length,d=date(day);
+ return `<div class="row"><button data-a="move" data-v="-1" aria-label="전날">‹</button><button class="grow" data-a="today">${d.getMonth()+1}월 ${d.getDate()}일 (${W[d.getDay()]})${day==today()?' 오늘':''}</button><button data-a="move" data-v="1" aria-label="다음날">›</button></div>
+ <div class="box" style="margin-top:10px"><div class="row"><b class="grow">${L.length&&n==L.length?'🎉 모두 완료!':L.length+'개 중 '+n+'개 완료'}</b></div><div class="bar"><i style="width:${L.length?n/L.length*100:0}%"></i></div></div>
+ ${notes[nk(day)]?.text?`<div class="box" style="background:var(--butter);color:#4b4566">💌 ${esc((db[notes[nk(day)].by]||db.me).name)}의 한마디<br><b>${esc(notes[nk(day)].text)}</b></div>`:''}
+ ${L.map(t=>`<div class="box task ${D[t.id]?'done':''}"><button class="check" data-a="check" data-v="${t.id}" aria-label="${esc(t.title)} 체크" aria-pressed="${!!D[t.id]}">${D[t.id]?'✓':''}</button><div style="flex:1;min-width:0"><div class="sub">${t.time}</div><div class="name">${esc(t.title)}</div></div><button data-a="edit" data-v="${t.id}">수정</button></div>`).join('')||'<div class="box">아직 할 일이 없어요. 아래에서 추가해 주세요.</div>'}
+ <button class="pri" style="width:100%" data-a="edit">+ 할 일 추가</button>${day>today()?'<p class="sub">앞날의 할 일은 그날이 되면 체크할 수 있어요.</p>':day<today()?'<p class="sub">지난 날은 체크만 되고, 도장은 오늘 할 일에서만 받아요.</p>':''}`;
+}
+function statView(){
+ const t=today(),d=date(t),start=period=='week'?add(t,-((d.getDay()+6)%7)):t.slice(0,8)+'01';
+ let miss=0,ok=0,rows='',names={};
+ for(let k=start;k<=t;k=add(k,1)){
+  const L=list(k),D=P().done[k]||{},n=L.filter(x=>D[x.id]).length,m=L.length-n;ok+=n;
+  if(k<t&&!notes[nk(k)]?.ok){miss+=m;L.filter(x=>!D[x.id]).forEach(x=>names[x.title]=(names[x.title]||0)+1)}
+  if(L.length)rows=`<div class="row"><span class="grow">${+k.slice(5,7)}/${+k.slice(8)} (${W[date(k).getDay()]})</span><span>${n}/${L.length} 완료${notes[nk(k)]?.ok?' ⭕':k<t&&m?', 못 지킴 '+m:''}</span></div>`+rows;
+ }
+ return `<div class="row">${[['week','이번 주'],['month','이번 달']].map(p=>`<button class="grow ${p[0]==period?'on':''}" data-a="period" data-v="${p[0]}">${p[1]}</button>`).join('')}</div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:10px"><div class="box" style="background:var(--mint);color:var(--on)">지킨 것<br><b style="font-size:36px">${ok}개</b></div><div class="box" style="background:var(--pink);color:var(--on)">못 지킨 것<br><b style="font-size:36px">${miss}개</b></div></div>
+ <p class="sub">못 지킨 개수는 어제까지만 세요. 오늘은 아직 할 수 있으니까요.</p>
+ ${miss?'<h2>자주 놓친 일</h2><div class="box">'+Object.entries(names).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>esc(e[0])+' '+e[1]+'번').join('<br>')+'</div>':''}
+ <h2>날짜별</h2><div class="box">${rows||'기록이 없어요.'}</div>`;
+}
+function bookView(){
+ const g=P().got,now=today();
+ const groups=Object.keys(G).filter(r=>'cdrl'.includes(r)||r==season(now)||r==party(now)||S.some(x=>x[3]==r&&g[x[0]]));
+ const all=S.filter(x=>groups.includes(x[3]));
+ return `<p>모은 종류 <b>${all.filter(x=>g[x[0]]).length} / ${all.length}</b></p>`+groups.map(r=>`<h2>${G[r][0]}</h2><div class="box grid">${S.filter(x=>x[3]==r).map(x=>g[x[0]]?`<div>${stamp(x)}<div>${x[2]}</div><div class="sub">${g[x[0]]}개</div></div>`:`<div>${stamp([0,'❔',0,r],'lock')}<div class="sub">아직 비밀</div></div>`).join('')}</div>`).join('');
+}
+function give(k,base){
+ if(P().award[k]||!k.startsWith(today()))return null;
+ const d=k.slice(0,10),tasks=list(d);
+ const had=Object.keys(P().award).filter(a=>a.startsWith(d)).map(a=>(S.find(x=>x[0]==P().award[a])||[])[3]);
+ const m=tasks.length+1,x=Math.random();
+ // 전설은 하루 완료 도장에서만(10%), 희귀는 어느 도장에서나 아주 가끔
+ let r=base=='d'&&x<.1?'l':Math.random()<.25/m&&!had.includes('r')?'r':base;
+ if(r=='c'){
+  const left=Math.max(1,tasks.filter(t=>!P().award[d+t.id]).length),h=+d.slice(8);
+  // 이벤트는 하루 1~2개, 계절은 하루 2~3개까지
+  for(const [ev,q] of [[party(d),1+h%2],[season(d),2+h%2]]){
+   const need=q-had.filter(v=>v==ev).length;
+   if(ev&&need>0&&Math.random()<need/left){r=ev;break}
+  }
+ }
+ const pool=S.filter(y=>y[3]==r),y=pool[Math.random()*pool.length|0];
+ P().award[k]=y[0];P().got[y[0]]=(P().got[y[0]]||0)+1;return y;
+}
+function mark(k){
+ const L=list(k),D=P().done[k]||{};
+ if(notes[nk(k)]?.ok)return '⭕';
+ if(!L.length||k>today())return '';
+ return L.every(t=>D[t.id])?'✔️':k<today()?'❌':'';
+}
+function calView(){
+ const first=date(month+'-01'),len=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ const days=Array.from({length:len},(_,i)=>month+'-'+String(i+1).padStart(2,'0')),m=days.map(mark);
+ const count=x=>m.filter(v=>v==x).length;
+ const wait=days.filter((k,i)=>m[i]=='✔️'&&!notes[nk(k)]?.text).pop();
+ return `${wait?`<button class="pri" style="width:100%;margin-bottom:10px" data-a="open" data-v="${wait}">🎉 ${+wait.slice(8)}일 모두 완료! 칭찬 남기기</button>`:''}
+ <div class="row"><button data-a="month" data-v="-1" aria-label="이전 달">‹</button><b class="grow" style="text-align:center">${first.getFullYear()}년 ${first.getMonth()+1}월</b><button data-a="month" data-v="1" aria-label="다음 달">›</button></div>
+ <div class="box" style="margin-top:10px;padding:8px"><div class="cal">${[...W].map(w=>`<span class="sub">${w}</span>`).join('')}${'<span></span>'.repeat(first.getDay())}${days.map((k,i)=>`<button class="${k==today()?'on':''}" data-a="open" data-v="${k}" aria-label="${i+1}일 ${m[i]}">${i+1}<br>${m[i]||'&nbsp;'}${notes[nk(k)]?.text?'<i>💌</i>':''}</button>`).join('')}</div></div>
+ <p>✔️ ${count('✔️')}일 　❌ ${count('❌')}일 　⭕ ${count('⭕')}일</p>`;
+}
+function detail(k){
+ const L=list(k),D=P().done[k]||{},n=notes[nk(k)]||{};
+ show(`<h2>${+k.slice(5,7)}월 ${+k.slice(8)}일 ${mark(k)}</h2><div style="text-align:left">${L.map(t=>`<div>${D[t.id]?'✅':'⬜'} ${t.time} ${esc(t.title)}</div>`).join('')||'할 일이 없는 날이에요.'}</div>
+ <p><textarea id="cm" maxlength="100" rows="3" placeholder="잘했다고 한마디 남겨 주세요" aria-label="칭찬 코멘트">${esc(n.text||'')}</textarea></p>
+ <p><button data-a="excuse" data-v="${k}">${n.ok?'⭕ 동그라미 취소':'⭕ 동그라미 해 주기'}</button></p>
+ <button class="pri" data-a="comment" data-v="${k}">코멘트 저장</button> <button data-a="close">닫기</button>`);
+}
+function setNote(k,x){notes[nk(k)]={...notes[nk(k)],day:k,...x};put('notes/'+nk(k),notes[nk(k)])}
+function show(html){const d=$('dlg');if(d.open)d.close();d.innerHTML=html;d.showModal()}
+function praise(s,title,next){
+ show(`<h2>${title}</h2>${s?stamp(s,'big')+`${s[3]=='r'?'<div class="rank">✨ 희귀도장 ✨</div>':s[3]=='l'?'<div class="rank">👑 전설도장 👑</div>':''}<b>${s[2]}</b>`:'<p style="font-size:60px;margin:8px">👏</p>'}<p><button class="pri" data-a="${next?'next':'close'}">${next?'하루 완성 도장 받기':'좋아!'}</button></p>`);
+}
+let pending=null,editing=null;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,v=b.dataset.v;
+ if(a=='who'){who=v;tab=db[v].role=='child'?'list':'cal';fix()}else if(a=='kid')kid=v;else if(a=='tab')tab=v;else if(a=='period')period=v;
+ else if(a=='move')day=add(day,+v);else if(a=='today')day=today();
+ else if(a=='old'||a=='seed')start(a=='old');
+ else if(a=='month'){const d=date(month+'-01');d.setMonth(d.getMonth()+ +v);month=key(d).slice(0,7)}
+ else if(a=='open'){detail(v);return}
+ else if(a=='excuse'){setNote(v,{ok:!notes[nk(v)]?.ok,text:$('cm').value.trim()});detail(v)}
+ else if(a=='comment'){setNote(v,{text:$('cm').value.trim(),by:who});$('dlg').close()}
+ else if(a=='login'){firebase.auth().signInWithEmailAndPassword($('em').value.trim(),$('pw').value).catch(()=>{$('msg').textContent='이메일이나 비밀번호를 확인해 주세요.'});return}
+ else if(a=='close')$('dlg').close();
+ else if(a=='next'){praise(pending,'🎊 오늘 할 일을 다 해냈어요!');return}
+ else if(a=='check'){
+  if(day>today())return;
+  const D=P().done[day]=P().done[day]||{};
+  if(D[v])delete D[v];else{
+   D[v]=true;
+   const s=give(day+v,'c'),all=list(day).every(t=>D[t.id]);
+   pending=all?give(day+'all','d'):null;
+   praise(s,'참 잘했어요!',!!pending);
+  }
+  putDay(kid,day);
+ }
+ else if(a=='rename'){form(who);return}
+ else if(a=='newprof'){form('');return}
+ else if(a=='saveprof'){
+  const name=$('nm').value.trim();if(!name){$('pm').textContent='이름을 적어 주세요.';return}
+  const id=v||'u'+Date.now();if(!v)db[id]=person('',$('role').value);
+  Object.assign(db[id],{name,photo:ph});saveName(id);
+  if(!v){who=id;tab=db[id].role=='child'?'list':'cal';fix()}
+  $('dlg').close();
+ }
+ else if(a=='hide'){b.dataset.a='hide2';b.textContent='한 번 더 누르면 삭제';return}
+ else if(a=='hide2'){db[v].off=true;saveName(v);fix();$('dlg').close()}
+ else if(a=='edit'){
+  editing=P().tasks.find(t=>t.id==v)||null;
+  const t=editing||{time:'17:00',title:'',days:[0,1,2,3,4,5,6]};
+  show(`<h2>${editing?'할 일 수정':'할 일 추가'}</h2><input id="tm" type="time" value="${t.time}" aria-label="시간"><input id="tt" maxlength="30" placeholder="예: 수학 문제 2쪽" value="${esc(t.title)}" aria-label="할 일"><p class="sub">반복할 요일</p><div class="days">${[...W].map((w,i)=>`<button data-a="dow" data-v="${i}" class="${t.days.includes(i)?'on':''}">${w}</button>`).join('')}</div><button class="pri" data-a="savetask">저장</button> <button data-a="close">취소</button>${editing?' <button data-a="del">삭제</button>':''}`);return}
+ else if(a=='dow'){b.classList.toggle('on');return}
+ else if(a=='savetask'){
+  const title=$('tt').value.trim(),time=$('tm').value,days=[...$('dlg').querySelectorAll('.days .on')].map(x=>+x.dataset.v);
+  if(!title||!time||!days.length){b.textContent='시간·할 일·요일을 채워 주세요';return}
+  const now=today(),o=editing;
+  if(o&&(o.from>=now||String(o.days)==String(days))){Object.assign(o,{title,time,days});putTask(kid,o)}
+  else{
+   const id='t'+Date.now(),from=o?now:(day<now?day:now);
+   if(o){o.to=now;const D=P().done[now];if(D&&D[o.id])D[id]=true;if(P().award[now+o.id])P().award[now+id]='-';putTask(kid,o);if(D)putDay(kid,now)}
+   const x={id,title,time,days,from};P().tasks.push(x);putTask(kid,x);
+  }
+  $('dlg').close();
+ }
+ else if(a=='del'){b.dataset.a='del2';b.textContent='한 번 더 누르면 삭제';return}
+ else if(a=='del2'){editing.to=today();putTask(kid,editing);$('dlg').close()}
+ render();
+});
+render();connect();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+</script></body></html>
